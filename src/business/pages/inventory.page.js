@@ -14,7 +14,7 @@ class InventoryPage extends BasePage {
     }
 
     get itemPrices() {
-        return $$('//div[normalize-space(@class)="inventory_item_price"]');
+        return $$('//div[@data-test="inventory-item-price"]');
     }
 
     item(productName) {

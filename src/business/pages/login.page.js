@@ -7,15 +7,15 @@ class LoginPage extends BasePage {
     }
 
     get inputUsername() {
-        return $('//input[@placeholder="Username"]');
+        return $('//input[@data-test="username"]');
     }
 
     get inputPassword() {
-        return $('//input[@placeholder="Password"]');
+        return $('//input[@data-test="password"]');
     }
 
     get btnLogin() {
-        return $('//input[@value="Login"]');
+        return $('//input[@data-test="login-button"]');
     }
 
     async login(user) {

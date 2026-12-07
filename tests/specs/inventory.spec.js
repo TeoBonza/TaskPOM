@@ -15,6 +15,8 @@ describe('Inventory logic', () => {
         await InventoryPage.sortBy(sortOptions.priceLowToHigh);
 
         const prices = await InventoryPage.getItemPrices();
+        expect(prices.length).toBeGreaterThan(0);
+
         const sortedPrices = [...prices].sort((a, b) => a - b);
         expect(prices).toEqual(sortedPrices);
     });
