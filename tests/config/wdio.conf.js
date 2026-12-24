@@ -1,4 +1,4 @@
-import { ReportAggregator } from '@wdio/html-reporter'
+import { ReportAggregator, ReportEvents } from '@wdio/html-reporter'
 
 let reportAggregator
 
@@ -35,7 +35,7 @@ export const config = {
             reportTitle: 'Master Report',
             linkScreenshots: true,
             collapseTests: true,
-            showInBrowser: true
+            showInBrowser: !process.env.CI
         })
         reportAggregator.clean()
     },
@@ -44,7 +44,13 @@ export const config = {
         await reportAggregator.createReport()
     },
 
-    afterTest: async () => {
+    afterTest: async (test, context, result) => {
+        // Screenshot of the page when a test fails, added to the HTML report
+        if (!result.passed) {
+            const screenshot = `./reports/html-reports/screenshots/${Date.now()}.png`;
+            await browser.saveScreenshot(screenshot);
+            new ReportEvents().logScreenshot(screenshot);
+        }
         await browser.reloadSession();
     }
 };
