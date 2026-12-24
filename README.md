@@ -42,6 +42,15 @@ npm test
 Specs run in Edge and Firefox in parallel. Each test starts from an empty cart because
 `afterTest` opens a new browser session after every test.
 
+## Reports
+
+- **Spec report**: printed in the console during the run.
+- **HTML report**: `reports/html-reports/master-report.html`, created at the end of every run
+  (it opens in the browser automatically, except on CI). When a test fails, a screenshot of the
+  page is added to that test in the report.
+
+The `reports` folder is generated on every run and is excluded from Git.
+
 ## Scenarios
 
 - **UC-1 Sorting**: log in as `standard_user`, sort by "Price (low to high)", read all prices,
