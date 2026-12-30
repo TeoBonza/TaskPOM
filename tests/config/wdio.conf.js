@@ -8,7 +8,10 @@ export const config = {
     maxInstances: 4,
     // On CI (GitHub Actions) there is no screen, so the browsers run headless
     capabilities: [
-        { browserName: 'MicrosoftEdge', 'ms:edgeOptions': { args: process.env.CI ? ['--headless'] : [] } },
+        {
+            browserName: 'MicrosoftEdge',
+            'ms:edgeOptions': { args: process.env.CI ? ['--headless', '--no-sandbox', '--disable-dev-shm-usage'] : [] }
+        },
         { browserName: 'firefox', 'moz:firefoxOptions': { args: process.env.CI ? ['-headless'] : [] } }
     ],
     baseUrl: 'https://www.saucedemo.com',
