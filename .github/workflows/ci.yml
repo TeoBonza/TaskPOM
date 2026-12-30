@@ -1,0 +1,40 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v5
+            - uses: actions/setup-node@v5
+              with:
+                  node-version: 24
+                  cache: npm
+            - run: npm ci
+            - name: Run ESLint
+              run: npm run lint
+            - name: Run Prettier
+              run: npm run format:check
+
+    ui-tests:
+        needs: lint
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v5
+            - uses: actions/setup-node@v5
+              with:
+                  node-version: 24
+                  cache: npm
+            - run: npm ci
+            - name: Run UI tests (Edge and Firefox)
+              run: npm test
+            - name: Upload HTML report
+              if: always()
+              uses: actions/upload-artifact@v5
+              with:
+                  name: html-report
+                  path: reports/html-reports/

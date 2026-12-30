@@ -1,14 +1,21 @@
 {
-  "name": "taskpom",
-  "type": "module",
-  "devDependencies": {
-    "@wdio/cli": "^10.2.0",
-    "@wdio/html-reporter": "^10.2.0",
-    "@wdio/local-runner": "^10.2.0",
-    "@wdio/mocha-framework": "^10.2.0",
-    "@wdio/spec-reporter": "^10.2.0"
-  },
-  "scripts": {
-    "test": "wdio run ./tests/config/wdio.conf.js"
-  }
+    "name": "taskpom",
+    "type": "module",
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@wdio/cli": "^10.2.0",
+        "@wdio/html-reporter": "^10.2.0",
+        "@wdio/local-runner": "^10.2.0",
+        "@wdio/mocha-framework": "^10.2.0",
+        "@wdio/spec-reporter": "^10.2.0",
+        "eslint": "^10.17.0",
+        "globals": "^17.15.1",
+        "prettier": "3.10.3"
+    },
+    "scripts": {
+        "test": "wdio run ./tests/config/wdio.conf.js",
+        "lint": "eslint .",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    }
 }

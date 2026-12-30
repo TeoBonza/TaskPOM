@@ -1,14 +1,18 @@
-import { ReportAggregator, ReportEvents } from '@wdio/html-reporter'
+import { ReportAggregator, ReportEvents } from '@wdio/html-reporter';
 
-let reportAggregator
+let reportAggregator;
 
 export const config = {
     runner: 'local',
     specs: ['../specs/**/*.spec.js'],
     maxInstances: 4,
+    // On CI (GitHub Actions) there is no screen, so the browsers run headless
     capabilities: [
-        { browserName: 'MicrosoftEdge' },
-        { browserName: 'firefox' }
+        {
+            browserName: 'MicrosoftEdge',
+            'ms:edgeOptions': { args: process.env.CI ? ['--headless', '--no-sandbox', '--disable-dev-shm-usage'] : [] }
+        },
+        { browserName: 'firefox', 'moz:firefoxOptions': { args: process.env.CI ? ['-headless'] : [] } }
     ],
     baseUrl: 'https://www.saucedemo.com',
     logLevel: 'warn',
@@ -18,17 +22,21 @@ export const config = {
         ui: 'bdd',
         timeout: 60000
     },
-    reporters: ['spec',
-        ['html', {
-            outputDir: './reports/html-reports/',
-            filename: 'report.html',
-            reportTitle: 'Test Report Title',
-            logFile: './reports/html-reports/reporter.log',
-            useOnAfterCommandForScreenshot: false
-        }]
+    reporters: [
+        'spec',
+        [
+            'html',
+            {
+                outputDir: './reports/html-reports/',
+                filename: 'report.html',
+                reportTitle: 'Test Report Title',
+                logFile: './reports/html-reports/reporter.log',
+                useOnAfterCommandForScreenshot: false
+            }
+        ]
     ],
 
-    onPrepare: function (config, capabilities) {
+    onPrepare: function () {
         reportAggregator = new ReportAggregator({
             outputDir: './reports/html-reports/',
             filename: 'master-report.html',
@@ -36,12 +44,12 @@ export const config = {
             linkScreenshots: true,
             collapseTests: true,
             showInBrowser: !process.env.CI
-        })
-        reportAggregator.clean()
+        });
+        reportAggregator.clean();
     },
 
     onComplete: async function () {
-        await reportAggregator.createReport()
+        await reportAggregator.createReport();
     },
 
     afterTest: async (test, context, result) => {
