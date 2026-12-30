@@ -9,18 +9,18 @@ src/
   core/
     base.page.js
     base.component.js
-  business/          
+  business/
     components/
-      header.component.js  
+      header.component.js
       inventory-item.component.js
     pages/
       login.page.js
-      inventory.page.js          
+      inventory.page.js
     data/
-      users.js                   
-      products.js                
-      sort-options.js            
-tests/                     
+      users.js
+      products.js
+      sort-options.js
+tests/
   config/wdio.conf.js
   specs/inventory.spec.js
 ```
